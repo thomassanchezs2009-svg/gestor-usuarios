@@ -1,0 +1,60 @@
+/* Fondo general */
+body {
+    background: linear-gradient(135deg, #083bc7, #dcdee7);
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* Contenedor principal */
+.container {
+    width: 70%;
+    max-width: 700px;
+    margin: 120px auto;
+}
+
+/* Tarjeta blanca */
+.card {
+    background: #c1e078;
+    padding: 20px;
+    border-radius: 112px;
+    text-align: center;
+    box-shadow: 0px 6px 15px rgba(209, 157, 14, 0.2);
+}
+
+/* Título principal */
+.card h1 {
+    color: #ca3838;
+    font-size: 40px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+/* Botones */
+.btn {
+    padding: 10px 15px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 16px;
+    color: rgb(54, 16, 158);
+    margin: 5px;
+    display: inline-block;
+}
+
+/* Botón registrar */
+.btn-success {
+    background-color: #a5a728;
+}
+
+.btn-success:hover {
+    background-color: #215f88;
+}
+
+/* Botón ver usuarios */
+.btn-primary {
+    background-color: #0dfd55;
+}
+
+.btn-primary:hover {
+    background-color: #67d70b;
+}
