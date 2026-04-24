@@ -4,7 +4,7 @@ from database import conectar
 apps = Flask(__name__)
 apps.secret_key = "4648754"
 
-# -------- LOGIN --------
+#login
 @apps.route('/')
 def login():
     return render_template("login.html")
@@ -18,7 +18,7 @@ def login_form():
     con = conectar()
     cursor = con.cursor()
 
-    sql = "SELECT * FROM usuarios WHERE usuario = %s AND password = %s"
+    sql = "SELECT * FROM usuario WHERE usuario = %s AND password = %s"
     cursor.execute(sql, (user_input, password_input))
     user = cursor.fetchone()
 
@@ -34,7 +34,7 @@ def login_form():
         return redirect(url_for('login'))
 
 
-# -------- INICIO --------
+#inicio
 @apps.route('/inicio')
 def inicio():
     if 'usuario' not in session:
@@ -43,8 +43,8 @@ def inicio():
     con = conectar()
     cursor = con.cursor()
 
-    cursor.execute("SELECT * FROM usuarios")
-    usuarios = cursor.fetchall()
+    cursor.execute("SELECT * FROM usuario")
+    usuario = cursor.fetchall()
 
     cursor.execute("SELECT * FROM empleado")
     empleados = cursor.fetchall()
@@ -52,17 +52,17 @@ def inicio():
     cursor.close()
     con.close()
 
-    return render_template('index.html', usuarios=usuarios, emple=empleados)
+    return render_template('index.html', usuarios=usuario, emple=empleados)
 
 
-# -------- SALIR --------
+# salir
 @apps.route('/salir')
 def salir():
     session.clear()
     return redirect(url_for('login'))
 
 
-# -------- ELIMINAR USUARIO --------
+# eliminar usuario
 @apps.route('/eliminar/<int:id>')
 def eliminarusu(id):
     if 'usuario' not in session:
@@ -88,7 +88,7 @@ def eliminarusu(id):
     return redirect(url_for("inicio"))
 
 
-# -------- GUARDAR USUARIO --------
+# guardar usuario
 @apps.route("/guardar_usuario", methods=["POST"])
 def guardar_usuario():
     if 'usuario' not in session:
@@ -174,7 +174,7 @@ def registrar_empleado():
     return redirect(url_for("inicio"))
 
 
-# -------- ELIMINAR EMPLEADO --------
+# eliminar empleado
 @apps.route('/eliminar_empleado/<int:id>')
 def eliminar_empleado(id):
     if 'usuario' not in session:
@@ -183,7 +183,7 @@ def eliminar_empleado(id):
     con = conectar()
     cursor = con.cursor()
 
-    cursor.execute("DELETE FROM empleado WHERE id_empleado = %s", (id,))
+    cursor.execute("DELETE FROM empleado WHERE id = %s", (id,))
     con.commit()
 
     cursor.close()
